@@ -7,7 +7,7 @@ FROM python:3.12-slim
 RUN pip install --no-cache-dir pytest==8.3.* requests==2.32.*
 
 WORKDIR /tests
-COPY tests/ ./
+COPY __init__.py conftest.py test_api.py ./
 
 # API_URL est fournie par Compose (http://api:8000). Les tests attendent que
 # l'API soit joignable ; le depends_on: service_healthy s'en charge cote Compose.
